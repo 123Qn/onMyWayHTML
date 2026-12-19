@@ -237,5 +237,16 @@ footer{background:var(--ink);color:#B9BEB8;padding:40px 0;font-size:15px}
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+/* ==== Visit counter: counts each visitor once (per browser) ====
+   Check the total at: https://abacus.jasoncameron.dev/get/getonmyway.app/visits */
+(function(){
+  var KEY = 'omw_counted';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+  fetch('https://abacus.jasoncameron.dev/hit/getonmyway.app/visits')
+    .then(function(r){ if (r.ok) { try { localStorage.setItem(KEY, '1'); } catch (e) {} } })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>
